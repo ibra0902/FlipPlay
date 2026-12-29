@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <link href="./app.css" rel="stylesheet">
+  <title>FlipPlay - Hiburan Digital Generasi Baru</title>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="catalog-hero text-center px-6">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Jelajahi dunia FlipPlay</h1>
+        <p class="text-lg md:text-xl text-gray-400 mb-8 leading-relaxed">
+          Temukan anime, manga, dan drama favoritmu berdasarkan judul, jenis, atau suasana.
+        </p>
+        <a class="button button-primary" href="#vibe-section">Jelajahi Katalog</a>
+      </div>
+    </section>
+
+    <!-- 3. THE VIBE GRID SECTION -->
+    <section id="vibe-section" class="py-16 px-6 max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-8 border-l-4 border-red-600 pl-4 w-fit mx-auto">The Vibe Grid</h2>
+      
+      <!-- Filter jenis media + Unified Search + Aura-Based Discovery (Modul 2) -->
+      <div class="mb-10 bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-lg">
+        <div class="flex flex-col md:flex-row gap-6 justify-between items-center">
+          <!-- Search judul untuk semua jenis media -->
+          <div class="w-full md:w-1/3">
+            <label for="search-input" class="sr-only">Cari judul media</label>
+            <input type="search" id="search-input" maxlength="255" placeholder="Cari judul anime, manga, drama..." class="w-full bg-gray-900 border border-gray-600 rounded-full px-5 py-3 text-white focus:outline-none focus:border-red-500 transition">
+          </div>
+
+          <!-- Media Type: Anime, Manga, dan Drama (serial TV) -->
+          <div class="flex flex-wrap gap-3 justify-center" id="media-buttons" role="group" aria-label="Filter jenis media">
+            <button type="button" class="media-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold transition" data-media="" aria-pressed="true">Semua</button>
+            <button type="button" class="media-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-media="Anime" aria-pressed="false">Anime</button>
+            <button type="button" class="media-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-media="Manga" aria-pressed="false">Manga</button>
+            <button type="button" class="media-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-media="Drama" aria-pressed="false">Drama</button>
+          </div>
+        </div>
+
+        <!-- Aura/Vibe: filter genre melalui parameter aura di API Laravel -->
+        <div class="flex flex-wrap gap-3 mt-4 justify-center md:justify-start" id="aura-buttons" role="group" aria-label="Filter Aura">
+          <button type="button" class="aura-btn bg-red-600 text-white px-5 py-2 rounded-full font-semibold transition" data-vibe="" aria-pressed="true">Semua Vibe</button>
+          <button type="button" class="aura-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-vibe="High Energy" aria-pressed="false" title="Action atau Adventure">🔥 High Energy</button>
+          <button type="button" class="aura-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-vibe="Melancholy" aria-pressed="false" title="Drama atau Romance">🌧️ Melancholy</button>
+          <button type="button" class="aura-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-vibe="Mind Bender" aria-pressed="false" title="Mystery, Psychological, Thriller atau Sci-Fi">🧠 Mind Bender</button>
+          <button type="button" class="aura-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-vibe="Binge Mode" aria-pressed="false" title="Comedy, Adventure atau Fantasy">✨ Binge Mode</button>
+          <button type="button" class="aura-btn bg-gray-900 hover:bg-gray-700 text-gray-300 border border-gray-600 px-5 py-2 rounded-full font-medium transition" data-vibe="Escapism" aria-pressed="false" title="Fantasy atau Adventure">🌟 Escapism (Fantasy)</button>
+        </div>
+      </div>
+
+      <p id="results-count" class="muted" aria-live="polite"></p>
+      <p id="loading-state" class="notice" role="status" hidden>Memuat katalog FlipPlay…</p>
+      <div id="error-state" class="notice" data-kind="error" hidden>
+        <p id="error-text" role="alert"></p>
+        <button id="retry-catalog" class="button button-secondary" type="button">Coba Lagi</button>
+      </div>
+      <div id="vibe-grid" class="catalog-grid" aria-busy="false"></div>
+      <nav id="catalog-pagination" class="pagination" aria-label="Halaman katalog" hidden>
+        <button id="catalog-prev" class="button button-secondary" type="button">Sebelumnya</button>
+        <span id="catalog-page" class="muted"></span>
+        <button id="catalog-next" class="button button-secondary" type="button">Berikutnya</button>
+      </nav>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© 2026 FlipPlay</footer>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

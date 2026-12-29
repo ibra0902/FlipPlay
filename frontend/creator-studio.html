@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Studio · FlipPlay</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body data-page="studio">
+  <header id="site-header" class="site-header"></header>
+  <main class="studio-layout">
+    <h1>Creator Studio</h1>
+    <p id="guard-status" class="notice" role="status">Memeriksa akses Creator Studio…</p>
+    <button id="retry-access" class="button button-secondary" type="button" hidden>Coba Lagi</button>
+    <div id="studio-content" class="studio-columns" hidden>
+      <section class="panel" aria-labelledby="editor-title">
+        <h2 id="editor-title">Tambah Konten</h2>
+        <p id="form-status" class="notice" role="status" hidden></p>
+        <a id="saved-link" class="saved-link" hidden>Lihat konten di katalog</a>
+        <form id="media-form" novalidate>
+          <div class="field">
+            <label for="title">Judul</label>
+            <input id="title" name="title" aria-describedby="title-error" type="text" maxlength="255" required>
+            <p class="field-error" id="title-error" data-error-for="title"></p>
+          </div>
+          <div class="field">
+            <label for="type">Jenis media</label>
+            <select id="type" name="type" aria-describedby="type-error" required><option value="">Pilih jenis</option><option>Anime</option><option>Manga</option><option>Drama</option></select>
+            <p class="field-error" id="type-error" data-error-for="type"></p>
+          </div>
+          <div class="field">
+            <label for="genres">Genre (satu per baris)</label>
+            <textarea id="genres" name="genres" aria-describedby="genres-error" rows="2" placeholder="Action&#10;Adventure" required></textarea>
+            <p class="field-error" id="genres-error" data-error-for="genres"></p>
+          </div>
+          <div class="field">
+            <label for="rating">Rating (0–10)</label>
+            <input id="rating" name="rating" aria-describedby="rating-error" type="number" step="any" min="0" max="10" required>
+            <p class="field-error" id="rating-error" data-error-for="rating"></p>
+          </div>
+          <div class="field">
+            <label for="year">Tahun rilis</label>
+            <input id="year" name="year" aria-describedby="year-error" type="number" step="1" min="1800" max="2100" required>
+            <p class="field-error" id="year-error" data-error-for="year"></p>
+          </div>
+          <div class="field">
+            <label for="synopsis">Sinopsis</label>
+            <textarea id="synopsis" name="synopsis" aria-describedby="synopsis-error" rows="4" maxlength="5000" required></textarea>
+            <p class="field-error" id="synopsis-error" data-error-for="synopsis"></p>
+          </div>
+          <div class="field">
+            <label for="cover">Cover (JPEG, PNG, WebP · maks. 2 MB)</label>
+            <input id="cover" name="cover" aria-describedby="cover-error" type="file" accept="image/jpeg,image/png,image/webp">
+            <p class="field-error" id="cover-error" data-error-for="cover"></p>
+          </div>
+          <div id="current-cover" class="current-cover" hidden></div>
+          <div class="form-actions">
+            <button id="save-media" class="button button-primary" type="submit">Simpan Konten</button>
+            <button id="cancel-edit" class="button button-secondary" type="button" hidden>Batal Edit</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="media-list-title">
+        <h2 id="media-list-title">Konten FlipPlay</h2>
+        <p id="list-status" class="notice" role="status" hidden></p>
+        <p id="delete-status" class="notice" role="status" hidden></p>
+        <button id="retry-list" class="button button-secondary" type="button" hidden>Muat Ulang Daftar</button>
+        <ul id="media-list" class="studio-list"></ul>
+        <nav id="studio-pagination" class="pagination" aria-label="Halaman konten" hidden>
+          <button id="studio-prev" class="button button-secondary" type="button">Sebelumnya</button>
+          <span id="studio-page" class="muted"></span>
+          <button id="studio-next" class="button button-secondary" type="button">Berikutnya</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">© 2026 FlipPlay</footer>
+  <script type="module" src="./js/studio.js"></script>
+</body>
+</html>

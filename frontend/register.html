@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar · FlipPlay</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body data-page="register">
+  <header id="site-header" class="site-header"></header>
+  <main class="auth-layout">
+    <section class="panel" aria-labelledby="page-title">
+      <h1 id="page-title">Daftar</h1>
+      <p id="auth-status" class="notice" role="status" hidden></p>
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="name">Nama</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="field-error" id="name-error" data-error-for="name"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error" data-error-for="email"></p>
+        </div>
+        <div class="field">
+          <label for="password">Kata sandi</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-error">
+          <p class="field-error" id="password-error" data-error-for="password"></p>
+        </div>
+        <div class="field">
+          <label for="password_confirmation">Ulangi kata sandi</label>
+          <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required aria-describedby="password_confirmation-error">
+          <p class="field-error" id="password_confirmation-error" data-error-for="password_confirmation"></p>
+        </div>
+        <button class="button button-primary" type="submit">Daftar</button>
+      </form>
+      <p class="muted auth-footer">Sudah punya akun? <a href="./login.html">Masuk</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">© 2026 FlipPlay</footer>
+  <script type="module" src="./js/auth-page.js"></script>
+</body>
+</html>
